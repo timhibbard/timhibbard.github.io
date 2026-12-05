@@ -1,12 +1,12 @@
 # LEDGER: busgood.com apps section
 
-Status: **DRAFT, awaiting approval**
+Status: **Approved 2026-12-05. In progress.**
 
 ## Done already
 
 - [x] Namecheap DNS for busgood.com → GitHub Pages (A, AAAA, `www` CNAME). Verified with `dig`.
 - [x] GitHub Pages custom domain set to `busgood.com` on this repo.
-- [ ] Enforce HTTPS once GitHub issues the certificate.
+- [x] Enforce HTTPS (certificate approved, expires 2027-03-05).
 
 ## Inventory
 
@@ -31,26 +31,26 @@ Page title: **Apps by Tim Hibbard**. "What Dat Temp Dew" keeps its App Store nam
 ## Work
 
 ### 1. `/app/` index (this repo)
-- [ ] `app/index.html`: one card per app with icon, name, one-line blurb, **Download on the App Store** button (`apps.apple.com/app/id<ID>`), and a **Website** link to `/app/<slug>/marketing/`. Apps that aren't submitted get a "Coming soon" label instead of the download button. Web apps (Splitssss, RabbitMiles) get an **Open app** button that goes to their existing URL instead. No marketing page or `/app/<slug>` placeholder for those, since the app already runs on the web, and Splitssss stays at its current URL.
-- [ ] Icons copied from each app's `AppIcon` asset (or marketing-site icon) into `app/<slug>/icon.png`.
-- [ ] Blurbs taken from each App Store subtitle or description, written as one plain sentence.
-- [ ] Shared stylesheet `app/app.css`, light and dark mode, mobile first. No JS needed.
-- [ ] Add an "Apps" link from the homepage `index.html`.
+- [x] `app/index.html`: one card per app with icon, name, one-line blurb, **Download on the App Store** button (`apps.apple.com/app/id<ID>`), and a **Website** link to `/app/<slug>/marketing/`. Apps that aren't submitted get a "Coming soon" label instead of the download button. Web apps (Splitssss, RabbitMiles) get an **Open app** button that goes to their existing URL instead. No marketing page or `/app/<slug>` placeholder for those, since the app already runs on the web, and Splitssss stays at its current URL.
+- [x] Icons copied from each app's `AppIcon` asset (or marketing-site icon) into `app/<slug>/icon.png`.
+- [x] Blurbs taken from each App Store subtitle or description, written as one plain sentence.
+- [x] Shared stylesheet `app/app.css`, light and dark mode, mobile first. No JS needed.
+- [x] Add an "Apps" link from the homepage `index.html`.
 
 ### 2. Move marketing sites to `/app/<slug>/marketing/` (this repo)
 GitHub can't serve another repo at a nested path, so each site's files get **copied into this repo**, and this repo becomes the source of truth.
-- [ ] Copy each site into `app/<slug>/marketing/`, skipping README.md, `.github/`, and CNAME.
-- [ ] Rewrite absolute self-links (`timhibbard.github.io/<repo>/...`), canonical/og URLs, and sitemap.xml to `https://busgood.com/app/<slug>/marketing/...`.
-- [ ] Check that relative links, images, and `/es/` subpaths resolve. Spot-check every page locally with `jekyll`, or `python -m http.server` if Jekyll isn't installed.
-- [ ] Add `_config.yml` excludes (LEDGER.md, tasks/, etc.) so Jekyll doesn't publish clutter.
-- [ ] cold-or-allergy's own `404.html` won't work at a sub-path. Add a root `/404.html` for the whole site instead.
-- [ ] Privacy and support pages get the same paths under the new root, e.g. `/app/<slug>/marketing/privacy.html`.
-- [ ] **New starter sites** for Triple Digits, Phog Formula and TransitMonitor: home, privacy and support pages, written from each app's code and App Store text. You review the wording.
+- [x] Copy each site into `app/<slug>/marketing/`, skipping README.md, `.github/`, and CNAME.
+- [x] Rewrite absolute self-links (`timhibbard.github.io/<repo>/...`), canonical/og URLs, and sitemap.xml to `https://busgood.com/app/<slug>/marketing/...`.
+- [x] Check that relative links, images, and `/es/` subpaths resolve. Crawled locally: 116 URLs, all 200.
+- [x] Add `_config.yml` excludes (LEDGER.md, tasks/, etc.) so Jekyll doesn't publish clutter.
+- [x] cold-or-allergy's own `404.html` won't work at a sub-path. Add a root `/404.html` for the whole site instead.
+- [x] Privacy and support pages get the same paths under the new root, e.g. `/app/<slug>/marketing/privacy.html`.
+- [x] **New starter sites** for Triple Digits, Phog Formula and TransitMonitor: home, privacy and support pages, written from each app's code and App Store text. You review the wording.
 
 ### 3. Keep old URLs working (each old marketing repo)
 Shipped app builds and App Store records point at the old URLs, so they must not break.
-- [ ] Replace each old repo's pages with redirect stubs: same file paths, `<meta http-equiv="refresh">` + `<link rel="canonical">` + JS `location.replace`, one per old page, so `/privacy.html` → new `/privacy.html`.
-- [ ] Add a README note to each old repo: "Moved to busgood.com/app/<slug>/marketing". Repos stay open, not archived.
+- [x] Replace each old repo's pages with redirect stubs: same file paths, `<meta http-equiv="refresh">` + `<link rel="canonical">` + JS `location.replace`, one per old page, so `/privacy.html` → new `/privacy.html`.
+- [x] Add a README note to each old repo: "Moved to busgood.com/app/<slug>/marketing". Repos stay open, not archived.
 
 ### 4. Update links in app code (each app repo, one branch + PR per repo)
 - [ ] Replace old URLs with `https://busgood.com/app/<slug>/marketing/...` in Swift, metadata docs, and scripts listed in the inventory.
@@ -65,7 +65,7 @@ Shipped app builds and App Store records point at the old URLs, so they must not
 - [ ] `app-ads.txt` stays at the root (`busgood.com/app-ads.txt`). Check that AdMob still sees it once the marketing URLs change domain.
 
 ### 6. `/app/<slug>/` placeholders (this repo)
-- [ ] `app/<slug>/index.html` for each app: icon, name, a short "web version coming soon" line, App Store button, link to marketing site. Same styling as the index, ready to hold the web version later.
+- [x] `app/<slug>/index.html` for each app: icon, name, a short "web version coming soon" line, App Store button, link to marketing site. Same styling as the index, ready to hold the web version later.
 
 ### 7. Verify and ship
 - [ ] Link-check every page under `/app/` (all internal links return 200).
@@ -74,3 +74,8 @@ Shipped app builds and App Store records point at the old URLs, so they must not
 
 ## Open questions
 None. All answered.
+
+## Follow-ups (not in scope)
+- Christian Radio Locator's privacy URL in App Store Connect is `engraph.com/tos`, not its privacy page. Left alone.
+- Dollar Words: update its App Store URLs after 1.4 clears review.
+- `dollar-words` marketing site references `assets/og-image.png`, which never existed.
