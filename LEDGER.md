@@ -32,7 +32,7 @@ Page title: **Apps by Tim Hibbard**. "What Dat Temp Dew" keeps its App Store nam
 ## Work
 
 ### 1. `/app/` index (this repo)
-- [x] `app/index.html`: one card per app with icon, name, one-line blurb, **Download on the App Store** button (`apps.apple.com/app/id<ID>`), and a **Website** link to `/app/<slug>/marketing/`. Apps that aren't submitted get a "Coming soon" label instead of the download button. Web apps (Splitssss, RabbitMiles) get an **Open app** button that goes to their existing URL instead. No marketing page or `/app/<slug>` placeholder for those, since the app already runs on the web, and Splitssss stays at its current URL.
+- [x] Apps list (moved to the site root `/` on 2026-12-05; `/app/` redirects there, bio moved to `/about/`): one card per app with icon, name, one-line blurb, **Download on the App Store** button (`apps.apple.com/app/id<ID>`), and a **Website** link to `/app/<slug>/marketing/`. Apps that aren't submitted get a "Coming soon" label instead of the download button. Web apps (Splitssss, RabbitMiles) get an **Open app** button that goes to their existing URL instead. No marketing page or `/app/<slug>` placeholder for those, since the app already runs on the web, and Splitssss stays at its current URL.
 - [x] Icons copied from each app's `AppIcon` asset (or marketing-site icon) into `app/<slug>/icon.png`.
 - [x] Blurbs taken from each App Store subtitle or description, written as one plain sentence.
 - [x] Shared stylesheet `app/app.css`, light and dark mode, mobile first. No JS needed.
