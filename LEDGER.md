@@ -1,0 +1,76 @@
+# LEDGER: busgood.com apps section
+
+Status: **DRAFT, awaiting approval**
+
+## Done already
+
+- [x] Namecheap DNS for busgood.com → GitHub Pages (A, AAAA, `www` CNAME). Verified with `dig`.
+- [x] GitHub Pages custom domain set to `busgood.com` on this repo.
+- [ ] Enforce HTTPS once GitHub issues the certificate.
+
+## Inventory
+
+| App | Slug | App Store ID | State | Marketing repo today | Code links to old URL |
+|---|---|---|---|---|---|
+| What Dat Temp Dew | `what-dat-temp-dew` | 6838512363 | Live 1.1 | what-dat-temp-dew-marketing (has `/es/`) | SettingsView.swift, docs/listing.json |
+| Cold or Allergy | `cold-or-allergy` | 6838513617 | Live 1.0.1 | cold-or-allergy-website | AboutView.swift, AppStore/metadata.md |
+| Christian Radio Locator | `christian-radio-locator` | 545689326 | Live 2.1.1 | clrapp-website | none found |
+| Dollar Words | `dollar-words` | 6462712171 | Live 1.3, **1.4 waiting for review** | dollar-words-website | none found |
+| On Pace For | `on-pace-for` | 6773984353 | Live 1.4 | on-pace-for-website | SettingsView.swift, PaywallView.swift |
+| Hour Line: Zone Compass | `hour-line` | 6838770437 | Live 1.0.1 | hour-line-website | tools/app_store_metadata.py, instagram_post.py |
+| No L: Unbeaten Tracker | `no-l` | 6842217269 | Not submitted | no-l-marketing | hoops/NoL SettingsView.swift |
+| Triple Digits | `triple-digits` | 6842217909 | Not submitted | **none** (code points at a non-existent `triple-digits-marketing`) | hoops/Hundo SettingsView.swift |
+| Phog Formula | `phog-formula` | 6842223611 | Not submitted | **none** | none |
+| TransitMonitor | `transit-monitor` | 6788531065 | Not submitted | **none** | none |
+| Splitssss (web) | `splitssss` | n/a | Live at busgood.com/splitssss/ | n/a | n/a |
+| RabbitMiles (web) | `rabbit-miles` | n/a | Live at rabbitmiles.com | n/a | n/a |
+
+Excluded by request: ParaPlan Driver, Leaderboard, Step Off, My New Lenexa Home, Bricks, Splitsheet.
+Page title: **Apps by Tim Hibbard**. "What Dat Temp Dew" keeps its App Store name and slug (the home-screen name is Dew Check).
+
+## Work
+
+### 1. `/app/` index (this repo)
+- [ ] `app/index.html`: one card per app with icon, name, one-line blurb, **Download on the App Store** button (`apps.apple.com/app/id<ID>`), and a **Website** link to `/app/<slug>/marketing/`. Apps that aren't submitted get a "Coming soon" label instead of the download button. Web apps (Splitssss, RabbitMiles) get an **Open app** button that goes to their existing URL instead. No marketing page or `/app/<slug>` placeholder for those, since the app already runs on the web, and Splitssss stays at its current URL.
+- [ ] Icons copied from each app's `AppIcon` asset (or marketing-site icon) into `app/<slug>/icon.png`.
+- [ ] Blurbs taken from each App Store subtitle or description, written as one plain sentence.
+- [ ] Shared stylesheet `app/app.css`, light and dark mode, mobile first. No JS needed.
+- [ ] Add an "Apps" link from the homepage `index.html`.
+
+### 2. Move marketing sites to `/app/<slug>/marketing/` (this repo)
+GitHub can't serve another repo at a nested path, so each site's files get **copied into this repo**, and this repo becomes the source of truth.
+- [ ] Copy each site into `app/<slug>/marketing/`, skipping README.md, `.github/`, and CNAME.
+- [ ] Rewrite absolute self-links (`timhibbard.github.io/<repo>/...`), canonical/og URLs, and sitemap.xml to `https://busgood.com/app/<slug>/marketing/...`.
+- [ ] Check that relative links, images, and `/es/` subpaths resolve. Spot-check every page locally with `jekyll`, or `python -m http.server` if Jekyll isn't installed.
+- [ ] Add `_config.yml` excludes (LEDGER.md, tasks/, etc.) so Jekyll doesn't publish clutter.
+- [ ] cold-or-allergy's own `404.html` won't work at a sub-path. Add a root `/404.html` for the whole site instead.
+- [ ] Privacy and support pages get the same paths under the new root, e.g. `/app/<slug>/marketing/privacy.html`.
+- [ ] **New starter sites** for Triple Digits, Phog Formula and TransitMonitor: home, privacy and support pages, written from each app's code and App Store text. You review the wording.
+
+### 3. Keep old URLs working (each old marketing repo)
+Shipped app builds and App Store records point at the old URLs, so they must not break.
+- [ ] Replace each old repo's pages with redirect stubs: same file paths, `<meta http-equiv="refresh">` + `<link rel="canonical">` + JS `location.replace`, one per old page, so `/privacy.html` → new `/privacy.html`.
+- [ ] Add a README note to each old repo: "Moved to busgood.com/app/<slug>/marketing". Repos stay open, not archived.
+
+### 4. Update links in app code (each app repo, one branch + PR per repo)
+- [ ] Replace old URLs with `https://busgood.com/app/<slug>/marketing/...` in Swift, metadata docs, and scripts listed in the inventory.
+- [ ] Triple Digits: point at its new `/app/triple-digits/marketing/` (see question about creating it).
+- [ ] Build each app (`xcodebuild build`) to confirm it still compiles. **No TestFlight or App Store submissions** unless you ask.
+
+### 5. Update App Store Connect records (API key)
+- [ ] Privacy Policy URL (app-level, editable on live apps): update for all live apps that use the old domain.
+- [ ] Marketing URL and Support URL are per-version. I'll attempt them on live versions. If Apple refuses edits to live versions, I'll set them on the next editable version, and the redirects cover the gap.
+- [ ] Dollar Words 1.4 is **waiting for review**, so I won't touch it.
+- [ ] No L, Triple Digits, Phog Formula, TransitMonitor: fill in the empty Marketing, Support, and Privacy URLs on their draft versions.
+- [ ] `app-ads.txt` stays at the root (`busgood.com/app-ads.txt`). Check that AdMob still sees it once the marketing URLs change domain.
+
+### 6. `/app/<slug>/` placeholders (this repo)
+- [ ] `app/<slug>/index.html` for each app: icon, name, a short "web version coming soon" line, App Store button, link to marketing site. Same styling as the index, ready to hold the web version later.
+
+### 7. Verify and ship
+- [ ] Link-check every page under `/app/` (all internal links return 200).
+- [ ] Check every old URL from the inventory redirects correctly.
+- [ ] One PR in this repo and one per touched repo. You merge.
+
+## Open questions
+None. All answered.
