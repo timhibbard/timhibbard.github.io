@@ -1,6 +1,6 @@
 # LEDGER: busgood.com apps section
 
-Status: **Approved 2026-12-05. In progress.**
+Status: **Done 2026-12-05**, except App Store URLs on live apps (see Follow-ups).
 
 ## Done already
 
@@ -54,9 +54,9 @@ Shipped app builds and App Store records point at the old URLs, so they must not
 - [x] Add a README note to each old repo: "Moved to busgood.com/app/<slug>/marketing". Repos stay open, not archived.
 
 ### 4. Update links in app code (each app repo, one branch + PR per repo)
-- [ ] Replace old URLs with `https://busgood.com/app/<slug>/marketing/...` in Swift, metadata docs, and scripts listed in the inventory.
-- [ ] Triple Digits: point at its new `/app/triple-digits/marketing/` (see question about creating it).
-- [ ] Build each app (`xcodebuild build`) to confirm it still compiles. **No TestFlight or App Store submissions** unless you ask.
+- [x] Replace old URLs with `https://busgood.com/app/<slug>/marketing/...` in Swift, metadata docs, and scripts listed in the inventory.
+- [x] Triple Digits: point at its new `/app/triple-digits/marketing/` (see question about creating it).
+- [x] Build each app (`xcodebuild build`) to confirm it still compiles. **No TestFlight or App Store submissions** unless you ask.
 
 ### 5. Update App Store Connect records (API key)
 - [ ] Privacy Policy URL (app-level, editable on live apps): update for all live apps that use the old domain.
@@ -69,12 +69,19 @@ Shipped app builds and App Store records point at the old URLs, so they must not
 - [x] `app/<slug>/index.html` for each app: icon, name, a short "web version coming soon" line, App Store button, link to marketing site. Same styling as the index, ready to hold the web version later.
 
 ### 7. Verify and ship
-- [ ] Link-check every page under `/app/` (all internal links return 200).
-- [ ] Check every old URL from the inventory redirects correctly.
-- [ ] One PR in this repo and one per touched repo. You merge.
+- [x] Link-check every page under `/app/` (all internal links return 200).
+- [x] Check every old URL from the inventory redirects correctly.
+- [x] One PR in this repo and one per touched repo. You merge.
 
 ## Open questions
 None. All answered.
+
+## App Store Connect result
+- Set on No L, Triple Digits, Phog Formula, TransitMonitor (privacy, marketing, support).
+- **Refused by Apple (409) on all live apps**: privacy, marketing and support URLs can't be edited on a READY_FOR_SALE version. Old URLs redirect, so nothing is broken. Set these in each app's next version:
+  - What Dat Temp Dew (en-US and es-MX), Cold or Allergy, On Pace For, Hour Line: all three URLs.
+  - Christian Radio Locator: marketing and support.
+  - Dollar Words: all three, after 1.4 clears review.
 
 ## Follow-ups (not in scope)
 - Christian Radio Locator's privacy URL in App Store Connect is `engraph.com/tos`, not its privacy page. Left alone.
