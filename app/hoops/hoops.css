@@ -1,0 +1,57 @@
+/* Shared by the No L and Triple Digits web versions. Builds on ../app.css. */
+.hoops main { padding-top:24px; }
+.hoops nav { margin-bottom:24px; }
+.top { display:flex; gap:14px; align-items:center; margin-bottom:8px; }
+.top .icon { width:56px; height:56px; border-radius:13px; }
+.top h1 { font-size:28px; margin:0; }
+.top p { margin:2px 0 0; color:var(--muted); font-size:15px; }
+.hoops .actions { margin:12px 0 20px; }
+.big { text-align:center; margin:18px 0 8px; }
+.big .num { font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif; font-weight:800; font-size:clamp(88px,22vw,120px); line-height:1; color:var(--hot); font-variant-numeric:tabular-nums; }
+.big .cap { font-size:19px; font-weight:600; white-space:pre-line; }
+.big .sub, .fresh { font-size:14px; color:var(--muted); }
+.stale { color:#c2410c; font-size:14px; }
+.seg { display:flex; background:var(--line); border-radius:10px; padding:2px; margin:6px 0 0; }
+.seg button { flex:1; border:0; background:none; color:var(--text); font:inherit; font-weight:600; padding:7px; border-radius:8px; cursor:pointer; }
+.seg button[aria-pressed="true"] { background:var(--card); box-shadow:0 1px 3px rgba(0,0,0,.15); }
+section.group { margin:26px 0 0; }
+section.group h2 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:0 0 6px 14px; font-weight:600; }
+.group .foot { font-size:13px; color:var(--muted); margin:6px 14px 0; }
+.list { list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+.list > li { display:flex; align-items:center; border-top:1px solid var(--line); }
+.list > li:first-child { border-top:0; }
+.row { flex:1; min-width:0; display:flex; gap:12px; align-items:center; padding:11px 4px 11px 14px; color:var(--text); text-decoration:none; }
+a.row:hover { background:color-mix(in srgb, var(--line) 40%, transparent); }
+.row .logo { width:34px; height:34px; flex:none; object-fit:contain; }
+.row .txt { flex:1; min-width:0; }
+.hoops .name { font-weight:600; }
+.hoops .rank { color:var(--muted); font-variant-numeric:tabular-nums; font-size:14px; margin-right:4px; }
+.hoops .line2, .hoops .tv { font-size:14px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hoops .tv::before { content:"📺 "; }
+.hoops .end { font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.hoops .hot, .hoops .line2.hot { color:var(--hot); }
+.hoops .end.score { font-size:24px; font-weight:800; }
+.share { flex:none; border:0; background:none; color:var(--accent); cursor:pointer; padding:10px 14px; font:inherit; display:flex; align-items:center; }
+.share svg { width:20px; height:20px; }
+.detail { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-top:18px; }
+.detail .head { display:flex; gap:14px; align-items:center; }
+.detail .head .logo { width:64px; height:64px; object-fit:contain; }
+.detail h2 { margin:0; font-size:21px; }
+.detail .muted { color:var(--muted); }
+.detail dl { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; margin:14px 0 0; }
+.detail dt { color:var(--muted); }
+.detail dd { margin:0; text-align:right; }
+.detail h3 { font-size:13px; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin:18px 0 0; }
+.detail .bar { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; align-items:center; }
+.detail .bar .back { margin-right:auto; font-weight:600; text-decoration:none; }
+.pill { display:inline-block; border:1px solid var(--line); border-radius:999px; padding:6px 14px; font-weight:600; text-decoration:none; background:none; color:var(--accent); font:inherit; font-weight:600; cursor:pointer; }
+.empty { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:18px; text-align:center; }
+.toast { position:fixed; left:50%; bottom:24px; transform:translateX(-50%); background:var(--text); color:var(--bg); padding:9px 18px; border-radius:999px; font-weight:600; opacity:0; transition:opacity .2s; pointer-events:none; }
+.toast.on { opacity:1; }
+.hoops footer p { margin:6px 0; }
+.pline { display:flex; gap:12px; align-items:center; padding:4px 0; }
+.pline .logo { width:30px; height:30px; object-fit:contain; flex:none; }
+.pline.big-side { padding:8px 0; }
+.pline.big-side .logo { width:40px; height:40px; }
+.pline .txt { flex:1; min-width:0; }
+.hoops .muted { color:var(--muted); }

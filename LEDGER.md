@@ -87,3 +87,12 @@ None. All answered.
 - Christian Radio Locator's privacy URL in App Store Connect is `engraph.com/tos`, not its privacy page. Left alone.
 - Dollar Words: update its App Store URLs after 1.4 clears review.
 - `dollar-words` marketing site references `assets/og-image.png`, which never existed.
+
+## Web versions and deep links for No L and Triple Digits (2026-12-05)
+
+- [x] `/.well-known/apple-app-site-association`: `/app/no-l/` opens No L and `/app/triple-digits/` opens Triple Digits when installed; `marketing/` stays in Safari. Published through `include` in `_config.yml`.
+- [x] `/app/no-l/` web version: men's and women's count, On the Line Tonight, Took Their First L Today, Still Perfect, Recent First Ls. `?league=ncaa-m-d1&team=<id>` opens a team or first L.
+- [x] `/app/triple-digits/` web version: on pace count, Live, Hit 100 Tonight, Up Next, the season's 100s. `?game=<id>` opens a game (live, tonight's lists, the season, then tonight's finals). `teams.json` is the slim D1 list from the app.
+- [x] Shared code in `app/hoops/` (hoops.js, hoops.css). Data straight from the S3 bucket (CORS allows busgood.com). No frameworks, no analytics.
+- [x] Share on every row, card and detail (Web Share, copy link fallback). Open Graph preview images made by `tools/make_og.swift` (not published).
+- [x] No L's public TestFlight link on its web version, the apps list and the support page. Triple Digits stays Coming soon. App Store buttons when live: hoops issue 24.

@@ -1,0 +1,24 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["8YNZL8RZ5A.com.timhibbard.nol"],
+        "components": [
+          { "/": "/app/no-l/marketing*", "exclude": true, "comment": "The marketing site stays in Safari" },
+          { "/": "/app/no-l", "comment": "The web version, and links to a league or team" },
+          { "/": "/app/no-l/", "comment": "The web version, and links to a league or team" },
+          { "/": "/app/no-l/index.html" }
+        ]
+      },
+      {
+        "appIDs": ["8YNZL8RZ5A.com.timhibbard.hundo"],
+        "components": [
+          { "/": "/app/triple-digits/marketing*", "exclude": true, "comment": "The marketing site stays in Safari" },
+          { "/": "/app/triple-digits", "comment": "The web version, and links to a game" },
+          { "/": "/app/triple-digits/", "comment": "The web version, and links to a game" },
+          { "/": "/app/triple-digits/index.html" }
+        ]
+      }
+    ]
+  }
+}

@@ -1,4 +1,7 @@
+include:
+  - .well-known
 exclude:
   - LEDGER.md
   - tasks/
   - README.md
+  - tools/
