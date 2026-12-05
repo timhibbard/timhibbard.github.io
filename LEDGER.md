@@ -24,6 +24,7 @@ Status: **Approved 2026-12-05. In progress.**
 | TransitMonitor | `transit-monitor` | 6788531065 | Not submitted | **none** | none |
 | Splitssss (web) | `splitssss` | n/a | Live at busgood.com/splitssss/ | n/a | n/a |
 | RabbitMiles (web) | `rabbit-miles` | n/a | Live at rabbitmiles.com | n/a | n/a |
+| Ben Hibbard (web) | `ben-hibbard` | n/a | Live at benhibbard.com | n/a | n/a |
 
 Excluded by request: ParaPlan Driver, Leaderboard, Step Off, My New Lenexa Home, Bricks, Splitsheet.
 Page title: **Apps by Tim Hibbard**. "What Dat Temp Dew" keeps its App Store name and slug (the home-screen name is Dew Check).
