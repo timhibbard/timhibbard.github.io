@@ -1,0 +1,4 @@
+exclude:
+  - LEDGER.md
+  - tasks/
+  - README.md

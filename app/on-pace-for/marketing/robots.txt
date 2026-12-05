@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://busgood.com/app/on-pace-for/marketing/sitemap.xml

@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Christian Radio Finder helps you discover and stream Christian radio stations near you." />
+  <title>Christian Radio Finder | Find Christian Radio Near You</title>
+  <style>
+    :root {
+      --primary: #62BDDF;
+      --primary-dark: #3f9dbf;
+      --accent: #f3c96b;
+      --bg: #f8fbff;
+      --card: #ffffff;
+      --text: #20303a;
+      --muted: #5a6a74;
+      --border: #d9e7ef;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(24, 64, 84, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(180deg, #eef8ff 0%, #ffffff 20%, #ffffff 100%);
+      line-height: 1.6;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #7dd3f0);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(98, 189, 223, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible { color: var(--primary-dark); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      border: none;
+      border-radius: 999px;
+      padding: 0.8rem 1.2rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:focus-visible { outline: 3px solid #a6dff0; outline-offset: 2px; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #58aac8);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(98, 189, 223, 0.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--primary-dark);
+      border: 1px solid var(--primary);
+    }
+
+    .hero {
+      padding: 4.5rem 0 3rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    h1, h2, h3 { line-height: 1.2; margin-top: 0; }
+    h1 { font-size: clamp(2rem, 4vw, 3.1rem); margin-bottom: 1rem; }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 1rem; }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 60ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .pill-row {
+      margin-top: 1.3rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .pill {
+      background: #edf8fd;
+      color: #2e6f86;
+      border: 1px solid #d6edf7;
+      border-radius: 999px;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    .phone-shell {
+      background: radial-gradient(circle at top right, #f8fbff 20%, #eaf7fc 55%, #dff0f8 100%);
+      border-radius: 34px;
+      border: 1px solid #d4e7f0;
+      box-shadow: var(--shadow);
+      padding: 1rem;
+      width: min(330px, 100%);
+      margin: 0 auto;
+    }
+
+    .phone-screen {
+      background: #fff;
+      border-radius: 24px;
+      border: 1px solid #e7eff4;
+      padding: 1.2rem;
+    }
+
+    .screen-item {
+      padding: 0.65rem 0.7rem;
+      border: 1px solid #e5edf3;
+      border-radius: 12px;
+      margin-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.93rem;
+    }
+
+    section { padding: 3.7rem 0; }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 1rem;
+      margin-bottom: 1.4rem;
+      flex-wrap: wrap;
+    }
+
+    .section-heading p { color: var(--muted); margin: 0; max-width: 60ch; }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .features-grid { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+    .testimonials-grid {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: 0 8px 20px rgba(19, 64, 87, 0.05);
+    }
+
+    .card h3 {
+      margin-bottom: 0.4rem;
+      font-size: 1.05rem;
+    }
+
+    .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+    .screenshots { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+    .shot {
+      aspect-ratio: 9 / 16;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(19, 64, 87, 0.15);
+    }
+
+    .shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pro-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .price-box {
+      background: linear-gradient(145deg, #ffffff, #f4fbff);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0.3rem 0;
+      color: #17445a;
+    }
+
+    ul.clean {
+      margin: 0.8rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    ul.clean li + li { margin-top: 0.4rem; }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.7rem 0.9rem;
+    }
+
+    details + details { margin-top: 0.7rem; }
+    summary { cursor: pointer; font-weight: 700; }
+
+    .about-grid,
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card .quote {
+      font-style: italic;
+      color: #38515f;
+      line-height: 1.7;
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 1.4rem 0 2.2rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .social-links a { color: #2d637b; text-decoration: none; font-weight: 600; }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--border);
+      background: #fff;
+      border-radius: 10px;
+      padding: 0.45rem 0.7rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .pro-wrap,
+      .about-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .hero { padding-top: 3.2rem; }
+    }
+
+    @media (max-width: 720px) {
+      .menu-toggle { display: inline-flex; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 0.6rem;
+      }
+
+      .nav-links.open { display: flex; }
+      .btn-nav { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" aria-label="Main navigation">
+    <div class="container nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">✝</span>
+        <span>Christian Radio Finder</span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#pro">Upgrade</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#about">About</a>
+        <a class="btn btn-primary btn-nav" href="https://apps.apple.com/us/app/christian-radio-locator/id545689326" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>Find Christian radio stations near you—wherever you are.</h1>
+          <p class="lead">Christian Radio Finder (Christian FM) helps you discover, browse, and stream local Christian stations by map or list. Stay encouraged with uplifting content at home, at work, or on the road.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="https://apps.apple.com/us/app/christian-radio-locator/id545689326" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
+            <a class="btn btn-outline" href="#pro">See Pro Features</a>
+          </div>
+          <div class="pill-row" aria-label="App highlights">
+            <span class="pill">Version 2.0</span>
+            <span class="pill">iPhone &amp; iPad</span>
+            <span class="pill">Background Audio</span>
+            <span class="pill">One-time Pro upgrade</span>
+          </div>
+        </div>
+        <div class="phone-shell" aria-label="App preview mockup">
+          <div class="phone-screen">
+            <strong>Nearby Stations</strong>
+            <div class="screen-item"><span>K-LOVE FM</span><span>3.2 mi</span></div>
+            <div class="screen-item"><span>WCRH 90.5</span><span>11.1 mi</span></div>
+            <div class="screen-item"><span>WGTS 91.9</span><span>16.9 mi</span></div>
+            <div class="screen-item"><span>Map + List View</span><span>Live</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Free features to help you listen with ease</h2>
+          <p>Discover stations by your current GPS location, search quickly, and stream directly in the app.</p>
+        </div>
+        <div class="grid features-grid">
+          <article class="card"><h3>Nearby Discovery</h3><p>Find Christian stations near your current location with a customizable radius.</p></article>
+          <article class="card"><h3>Interactive Map</h3><p>See stations plotted on a map with approximate distance from your location.</p></article>
+          <article class="card"><h3>Powerful List Search</h3><p>Search by call sign, city, or frequency and jump to the station you want.</p></article>
+          <article class="card"><h3>In-App Streaming</h3><p>Listen instantly with background audio support while using other apps.</p></article>
+          <article class="card"><h3>Station Details</h3><p>View frequency, call sign, city, and station range before tuning in.</p></article>
+          <article class="card"><h3>Flexible Radius</h3><p>Start at 50 miles and expand in 5-mile increments for broader discovery.</p></article>
+          <article class="card"><h3>Pull-to-Refresh</h3><p>Refresh station data quickly to keep your options current and relevant.</p></article>
+          <article class="card"><h3>Hide Stations</h3><p>Hide stations you don't want to see and keep your browsing list clean.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots">
+      <div class="container">
+        <div class="section-heading">
+          <h2>App screenshots</h2>
+          <p>Browse nearby stations on the map, search by name or city, and view detailed station information.</p>
+        </div>
+        <div class="grid screenshots">
+          <div class="shot"><img src="images/screenshot-map.png" alt="Map view showing nearby Christian radio stations" /></div>
+          <div class="shot"><img src="images/screenshot-list.png" alt="Station list with search functionality" /></div>
+          <div class="shot"><img src="images/screenshot-detail.png" alt="Station detail view with streaming controls" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pro">
+      <div class="container pro-wrap">
+        <div class="price-box">
+          <h2>Upgrade to Pro</h2>
+          <p>Unlock extra convenience features designed for regular listeners and families on the go.</p>
+          <p class="price"><span data-pro-price>$4.99</span></p>
+          <p><strong>Product ID:</strong> <code>crlapppro</code><br /><strong>Type:</strong> One-time in-app purchase (not a subscription)<br /><strong>Restore:</strong> Available for previous Pro buyers</p>
+          <a class="btn btn-primary" href="https://apps.apple.com/us/app/christian-radio-locator/id545689326" target="_blank" rel="noopener noreferrer">Get the App</a>
+        </div>
+        <div class="card">
+          <h3>Pro includes</h3>
+          <ul class="clean">
+            <li>Favorites that stay pinned to the top of your station list</li>
+            <li>iCloud Sync for favorites and hidden stations across devices</li>
+            <li>Driving Mode to reorder favorites for safer access on the road</li>
+            <li>Notifications when stations change in your local area</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy">
+      <div class="container two-col">
+        <div>
+          <h2>Privacy policy</h2>
+          <p class="lead">Your privacy matters. Christian Radio Finder is designed to keep your listening personal and secure.</p>
+          <ul class="clean">
+            <li><strong>Location Data:</strong> Used only to find nearby stations; not stored or shared with third parties.</li>
+            <li><strong>iCloud Sync (Pro):</strong> Synced data stays in your personal iCloud account and is not accessible to the developer.</li>
+            <li><strong>Analytics:</strong> No analytics or user tracking data is collected.</li>
+            <li><strong>Streaming:</strong> Audio streams connect directly to station servers; listening habits are not tracked.</li>
+            <li><strong>In-App Purchases:</strong> Managed by Apple's App Store; developer only receives purchase verification.</li>
+            <li><strong>No Advertising:</strong> No ads and no advertising trackers.</li>
+            <li><strong>Data accessed by app:</strong> Location (in-use), iCloud (optional Pro), audio playback, reminders (optional permission).</li>
+          </ul>
+        </div>
+        <div>
+          <details open>
+            <summary>Do I need to enable location services?</summary>
+            <p>Yes, location access while using the app is required for nearby station lookup.</p>
+          </details>
+          <details>
+            <summary>Can I use the app without Pro?</summary>
+            <p>Absolutely. The core station discovery and streaming experience is free.</p>
+          </details>
+          <details>
+            <summary>Does Pro require a subscription?</summary>
+            <p>No. Pro is a one-time purchase, currently priced at <span data-pro-price>$4.99</span> (region pricing may vary).</p>
+          </details>
+          <details>
+            <summary>Will the app work in landscape?</summary>
+            <p>Yes, Christian Radio Finder supports all device orientations on iPhone and iPad.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Community feedback</h2>
+          <p>Real reviews from App Store users who love Christian Radio Finder.</p>
+        </div>
+        <div class="grid features-grid">
+          <article class="card"><p class="quote">"This is truly a one of a kind app. I use it all the time when I travel for work to find local Christian radios stations. I find it to be quite accurate wherever I go. Thanks so much for creating this app."</p></article>
+          <article class="card"><p class="quote">"Love it! I, too, wear out my scan button looking for a radio station when I travel. Now that I have an iPhone and this genius app, my cross country trips will be so much better."</p></article>
+          <article class="card"><p class="quote">"LOVE this app, no more wasting time scanning for Christian radio stations one station at a time over & over while you travel anymore. GENIUS!! Such a blessing"</p></article>
+          <article class="card"><p class="quote">"I was just looking for a general radio station finder to find Christian stations hoping I could find one for iphone 5. Then in my search I find this app that just happens to be made specifically for Christian stations!"</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container about-grid">
+        <div class="card">
+          <h2>About the developer</h2>
+          <p>Built by <a href="https://github.com/timhibbard" target="_blank" rel="noopener noreferrer"><strong>Tim Hibbard</strong></a>.</p>
+          <p>"Supporting this app allows me to continue development and add new features. I use the proceeds to pay for marketing, hosting and other development costs. I have not had enough of a surplus to donate, but I would like to should this app generate a significant amount of revenue."</p>
+        </div>
+        <div class="card">
+          <h3>Connect &amp; support</h3>
+          <ul class="clean">
+            <li>App Twitter: <a href="https://twitter.com/CRLApp" target="_blank" rel="noopener noreferrer">@CRLApp</a></li>
+            <li>Facebook: <a href="https://www.facebook.com/ChristianRadioLocator" target="_blank" rel="noopener noreferrer">ChristianRadioLocator</a></li>
+            <li>Developer Twitter: <a href="https://twitter.com/timhibbard" target="_blank" rel="noopener noreferrer">@timhibbard</a></li>
+            <li>Developer GitHub: <a href="https://github.com/timhibbard" target="_blank" rel="noopener noreferrer">github.com/timhibbard</a></li>
+            <li>App Store ID: <code>545689326</code></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>© <span id="year">2026</span> Christian Radio Finder · Engraph</div>
+      <div class="social-links">
+        <a href="https://apps.apple.com/us/app/christian-radio-locator/id545689326" target="_blank" rel="noopener noreferrer">App Store</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="https://twitter.com/CRLApp" target="_blank" rel="noopener noreferrer">Twitter</a>
+        <a href="https://www.facebook.com/ChristianRadioLocator" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a href="https://engraph.com" target="_blank" rel="noopener noreferrer">Engraph</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+    const proPrice = "$4.99";
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    document.querySelectorAll("[data-pro-price]").forEach((node) => {
+      node.textContent = proPrice;
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
