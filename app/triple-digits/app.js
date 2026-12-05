@@ -104,6 +104,15 @@
       return { id, game: g, share: seasonShare(e) };
     }
     const f = file?.finals?.find(f => f.id === id);
+    // Finals written since Dec 5 name their teams; build the game from them.
+    if (f && f.homeId && f.awayId) {
+      const g = { id, start: f.start, state: 'final', status: f.overtime ? 'Final (OT)' : 'Final', neutralSite: !!f.neutralSite,
+        home: { team: team(f.homeId), score: f.home }, away: { team: team(f.awayId), score: f.away } };
+      const top = f.home >= f.away ? g.home : g.away, other = top === g.home ? g.away : g.home;
+      const share = top.score >= 100 ? `${top.team.name} scored ${top.score} against ${other.team.name}.`
+        : `Final: ${g.away.team.name} ${f.away}, ${g.home.team.name} ${f.home}.`;
+      return { id, game: g, share };
+    }
     if (f) return { id, finalOnly: f, share: `Final: ${Math.max(f.home, f.away)}-${Math.min(f.home, f.away)}${f.overtime ? ' (OT)' : ''}.` };
     return null;
   }
