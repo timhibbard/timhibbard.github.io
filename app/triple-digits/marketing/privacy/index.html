@@ -20,7 +20,7 @@
 <h2>Scores and schedules</h2>
 <p>The app downloads scores, schedules and standings from files our server publishes on Amazon Web Services. Like any web request, these reach the servers with your device's IP address; we don't log or keep them.</p>
 <h2>Alerts</h2>
-<p>When alerts are allowed, iOS gives the app a notification token, an anonymous address for your device. The app sends that token to our server with your alert choices, when "on pace" alerts should start, the teams you follow and your quiet hours. The server uses them only to decide which alerts to send you, through Apple's push notification service. It doesn't include your name, Apple ID, location or advertising identifier. The record is deleted when you turn every alert off, or when Apple tells us the token no longer works.</p>
+<p>When alerts are allowed, iOS gives the app a notification token, an anonymous address for your device. The app sends that token to our server with your alert choices, when "on pace" alerts should start, the teams you follow and your quiet hours. The server uses them only to decide which alerts to send you, through Apple's push notification service. It doesn't include your name, Apple ID, location or advertising identifier. If you mute a game from an alert, the app also sends that game's id, so no more alerts about it reach you. The app stops sending a muted game after two days. The record is deleted when you turn every alert off, or when Apple tells us the token no longer works.</p>
 
 <h2>Your settings</h2>
 <p>Your followed teams, alert switches and cached scores are stored on your device. Deleting the app deletes them.</p>
