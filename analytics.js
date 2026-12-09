@@ -3,8 +3,8 @@
 // if any page is missing either script.
 (function () {
   var GA_ID = "G-659XSZEYFX";
-  // App Store Connect provider ID (App Analytics > Campaigns). While empty,
-  // App Store links are left alone.
+  // App Store Connect provider ID (App Analytics > Campaigns). Set, so
+  // campaign links are on; set to "" to leave App Store links alone.
   var APP_STORE_PROVIDER = "1422283";
 
   window.dataLayer = window.dataLayer || [];
@@ -38,6 +38,9 @@
   }
 
   // Campaign token so App Store Connect can count installs from this site.
+  // Named for the page the tap came from (busgood-home, busgood-<slug>), not
+  // the app: App Store Connect already reports campaigns per app, so this
+  // tells the home page apart from each app's own pages.
   var ct = ("busgood-" + (location.pathname.match(/^\/app\/([^/]+)\//) || [, "home"])[1]).slice(0, 40);
   if (APP_STORE_PROVIDER) {
     document.querySelectorAll('a[href*="apps.apple.com"]').forEach(function (a) {
