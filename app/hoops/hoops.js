@@ -1,4 +1,4 @@
-// Shared by the No L and Triple Digits web versions. No frameworks, no analytics.
+// Shared by the No L and Triple Digits web versions. No frameworks. Analytics comes from the site-wide /analytics.js, not this file.
 'use strict';
 const Hoops = (() => {
   const DATA = 'https://hoops-data666c94c7-hje2oxxeefu6.s3.us-east-1.amazonaws.com/v1/';
