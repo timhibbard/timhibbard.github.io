@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Christian Radio Finder helps you discover and stream Christian radio stations near you." />
+  <meta name="description" content="Christian Radio Finder helps you discover and stream Christian radio stations near you, plus more than 100 online-only Christian music channels." />
   <title>Christian Radio Finder | Find Christian Radio Near You</title>
   <style>
     :root {
@@ -234,7 +234,7 @@
     .screenshots { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
 
     .shot {
-      aspect-ratio: 9 / 16;
+      aspect-ratio: 1320 / 2868; /* iPhone 6.9-inch screenshots, uncropped */
       border-radius: 20px;
       overflow: hidden;
       box-shadow: 0 8px 24px rgba(19, 64, 87, 0.15);
@@ -383,13 +383,14 @@
       <div class="container hero-grid">
         <div>
           <h1>Find Christian radio stations near you—wherever you are.</h1>
-          <p class="lead">Christian Radio Finder (Christian FM) helps you discover, browse, and stream local Christian stations by map or list. Stay encouraged with uplifting content at home, at work, or on the road.</p>
+          <p class="lead">Christian Radio Finder (Christian FM) helps you discover, browse, and stream local Christian stations by map or list, plus more than 100 online-only Christian music channels. Stay encouraged with uplifting content at home, at work, or on the road.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="https://apps.apple.com/us/app/christian-radio-locator/id545689326" target="_blank" rel="noopener noreferrer">Download on the App Store</a>
             <a class="btn btn-outline" href="#pro">See Pro Features</a>
           </div>
           <div class="pill-row" aria-label="App highlights">
-            <span class="pill">Version 2.0</span>
+            <span class="pill">Version 2.2</span>
+            <span class="pill">100+ Online Stations</span>
             <span class="pill">iPhone &amp; iPad</span>
             <span class="pill">Background Audio</span>
             <span class="pill">One-time Pro upgrade</span>
@@ -401,7 +402,7 @@
             <div class="screen-item"><span>K-LOVE FM</span><span>3.2 mi</span></div>
             <div class="screen-item"><span>WCRH 90.5</span><span>11.1 mi</span></div>
             <div class="screen-item"><span>WGTS 91.9</span><span>16.9 mi</span></div>
-            <div class="screen-item"><span>Map + List View</span><span>Live</span></div>
+            <div class="screen-item"><span>Nearby + Online</span><span>Live</span></div>
           </div>
         </div>
       </div>
@@ -411,7 +412,7 @@
       <div class="container">
         <div class="section-heading">
           <h2>Free features to help you listen with ease</h2>
-          <p>Discover stations by your current GPS location, search quickly, and stream directly in the app.</p>
+          <p>Discover stations by your current GPS location, browse online channels, search quickly, and stream directly in the app.</p>
         </div>
         <div class="grid features-grid">
           <article class="card"><h3>Nearby Discovery</h3><p>Find Christian stations near your current location with a customizable radius.</p></article>
@@ -420,8 +421,9 @@
           <article class="card"><h3>In-App Streaming</h3><p>Listen instantly with background audio support while using other apps.</p></article>
           <article class="card"><h3>Station Details</h3><p>View frequency, call sign, city, and station range before tuning in.</p></article>
           <article class="card"><h3>Flexible Radius</h3><p>Start at 50 miles and expand in 5-mile increments for broader discovery.</p></article>
-          <article class="card"><h3>Pull-to-Refresh</h3><p>Refresh station data quickly to keep your options current and relevant.</p></article>
+          <article class="card"><h3>Online Stations</h3><p>Switch the list to Online for more than 100 internet-only Christian music channels, including K-LOVE's decade channels, Air1 Worship, WAY FM, Moody and Family Life.</p></article>
           <article class="card"><h3>Hide Stations</h3><p>Hide stations you don't want to see and keep your browsing list clean.</p></article>
+          <article class="card"><h3>Swipe to Play</h3><p>Swipe a station to start it, and pause right from the list.</p></article>
         </div>
       </div>
     </section>
@@ -430,12 +432,13 @@
       <div class="container">
         <div class="section-heading">
           <h2>App screenshots</h2>
-          <p>Browse nearby stations on the map, search by name or city, and view detailed station information.</p>
+          <p>Browse nearby stations in a list or on the map, switch to online channels, and open any station to listen.</p>
         </div>
         <div class="grid screenshots">
-          <div class="shot"><img src="images/screenshot-map.png" alt="Map view showing nearby Christian radio stations" /></div>
-          <div class="shot"><img src="images/screenshot-list.png" alt="Station list with search functionality" /></div>
-          <div class="shot"><img src="images/screenshot-detail.png" alt="Station detail view with streaming controls" /></div>
+          <div class="shot"><img src="images/screenshot-list.png" alt="Nearby list of Christian radio stations around Nashville with distances" /></div>
+          <div class="shot"><img src="images/screenshot-map.png" alt="Map of nearby Christian radio stations" /></div>
+          <div class="shot"><img src="images/screenshot-online.png" alt="Online list showing K-LOVE's online channels" /></div>
+          <div class="shot"><img src="images/screenshot-detail.png" alt="Station page for K-LOVE 97.1 with a Play Stream button" /></div>
         </div>
       </div>
     </section>
@@ -456,6 +459,7 @@
             <li>iCloud Sync for favorites and hidden stations across devices</li>
             <li>Driving Mode to reorder favorites for safer access on the road</li>
             <li>Notifications when stations change in your local area</li>
+              <li>No ads</li>
           </ul>
         </div>
       </div>
@@ -469,10 +473,10 @@
           <ul class="clean">
             <li><strong>Location Data:</strong> Used only to find nearby stations; not stored or shared with third parties.</li>
             <li><strong>iCloud Sync (Pro):</strong> Synced data stays in your personal iCloud account and is not accessible to the developer.</li>
-            <li><strong>Analytics:</strong> No analytics or user tracking data is collected.</li>
-            <li><strong>Streaming:</strong> Audio streams connect directly to station servers; listening habits are not tracked.</li>
+            <li><strong>Analytics:</strong> The app uses Google Firebase Analytics to count how features are used, such as which stations are played and what is searched. It is not linked to your name or contact details.</li>
+            <li><strong>Streaming:</strong> Audio streams connect directly to station servers.</li>
             <li><strong>In-App Purchases:</strong> Managed by Apple's App Store; developer only receives purchase verification.</li>
-            <li><strong>No Advertising:</strong> No ads and no advertising trackers.</li>
+            <li><strong>Advertising:</strong> The free version shows ads from Google AdMob. Pro removes them. The app does not ask to track you across other companies' apps and websites.</li>
             <li><strong>Data accessed by app:</strong> Location (in-use), iCloud (optional Pro), audio playback, reminders (optional permission).</li>
           </ul>
         </div>
