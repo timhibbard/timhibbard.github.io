@@ -11,13 +11,21 @@
   function gtag() { dataLayer.push(arguments); }
   window.gtag = gtag;
   gtag("js", new Date());
-  // Path only: query strings and hashes never reach Google.
+  // Path only: query strings and hashes never reach Google. gtag ignores
+  // page_location passed to config and sends the raw URL with the automatic
+  // page view, so turn that off, set the clean values for every hit, and
+  // send the page view ourselves with them (same fix as RabbitMiles).
+  var pageLocation = location.origin + location.pathname;
+  var pageReferrer = document.referrer ? document.referrer.split(/[?#]/)[0] : "";
+  gtag("set", { page_location: pageLocation, page_referrer: pageReferrer });
   gtag("config", GA_ID, {
-    page_location: location.origin + location.pathname,
-    page_referrer: document.referrer ? document.referrer.split(/[?#]/)[0] : "",
+    send_page_view: false,
+    page_location: pageLocation,
+    page_referrer: pageReferrer,
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  gtag("event", "page_view", { page_location: pageLocation, page_referrer: pageReferrer });
 
   // Which app a page or link belongs to: data-app on the link or a parent,
   // otherwise the /app/<slug>/ in the page's path.
