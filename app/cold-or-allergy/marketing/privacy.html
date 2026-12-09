@@ -25,7 +25,7 @@
   <main class="page">
     <div class="wrap narrow">
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective December 8, 2026</p>
+      <p class="meta">Effective December 9, 2026</p>
 
       <div class="callout">
         <strong>The short version:</strong> Cold or Allergy has no accounts, no ads, no analytics and no tracking. Your log stays on your iPhone and in your own iCloud. We never receive it.
@@ -41,7 +41,7 @@
         <li><strong>U.S. EPA AirNow</strong> for air quality (<a href="https://www.epa.gov/privacy/privacy-and-security-notice">EPA Privacy Notice</a>)</li>
         <li><strong>Apple Weather (WeatherKit)</strong> for weather (<a href="https://www.apple.com/legal/privacy/">Apple Privacy Policy</a>)</li>
       </ul>
-      <p>No other information about you is sent with these requests, and the developer doesn't receive or store your location. The city name shown in the app and included in exports comes from Apple's on-device geocoding.</p>
+      <p>No other information about you is sent with these requests. Apart from the coarse area used for pressure alerts (see Notifications), the developer doesn't receive or store your location. The city name shown in the app and included in exports comes from Apple's on-device geocoding.</p>
       <p>Each check-in also saves the same rounded location, and the app keeps a Home city: the first place it gets your location, which you can change in Settings. These are used only to mark check-ins logged 100 miles or more from Home as traveling. They're stored with the rest of your log, on your device and in your private iCloud, and the developer never receives them. Exports include only your city's name.</p>
 
       <h2>Apple Intelligence</h2>
@@ -59,7 +59,14 @@
       <p>The app is purchased through the App Store. Apple handles payment; the developer doesn't receive your payment details.</p>
 
       <h2>Notifications</h2>
-      <p>Reminders, the weekly summary notification and pressure alerts are scheduled locally on your device. Pressure alerts come from the same Apple Weather forecast described above; no extra information is sent for them. Logging a face from a notification saves it on your device. No push notification service is used to track you.</p>
+      <p>Reminders and the weekly summary notification are scheduled locally on your device. Logging a face from a notification saves it on your device.</p>
+      <p>Pressure alerts are sent by the developer's alert server, so they arrive even when you haven't opened the app for a while. While pressure alerts are on, the app sends the server:</p>
+      <ul>
+        <li>an Apple push notification token and a random ID the app makes up (neither identifies you),</li>
+        <li>your area, rounded to 0.1° of latitude and longitude (an area about 10 km across),</li>
+        <li>your time zone and language, and your pressure alert settings and units.</li>
+      </ul>
+      <p>Nothing else is sent: not your log, your Health data, your exact location or your name. The server uses the area to get the Apple Weather forecast and the token to send you alerts. It runs on Amazon Web Services in the United States. The data isn't shared, sold or used for anything else, and it isn't linked to your identity. Turning pressure alerts off (or turning off notifications for the app) deletes it from the server the next time the app opens, and it's deleted automatically 4 days after the app last checked in (the app checks in about once a day).</p>
 
       <h2>Children</h2>
       <p>Cold or Allergy isn't directed at children under 13 and doesn't knowingly collect information from them.</p>
@@ -68,7 +75,7 @@
       <p>Cold or Allergy is a personal logging tool. It doesn't diagnose, treat or prevent any condition. Consult a healthcare professional about your symptoms.</p>
 
       <h2>Deleting your data</h2>
-      <p>Delete individual entries in the app, or remove everything by deleting the app and then deleting its data in iPhone Settings → [your name] → iCloud → Manage Storage.</p>
+      <p>Delete individual entries in the app, or remove everything by deleting the app and then deleting its data in iPhone Settings → [your name] → iCloud → Manage Storage. To remove your pressure alert registration from the server, turn pressure alerts off in the app; if you delete the app instead, the server deletes it within 4 days.</p>
 
       <h2>Changes</h2>
       <p>If this policy changes, we'll update this page and its effective date.</p>
