@@ -5,7 +5,7 @@
   var GA_ID = "G-659XSZEYFX";
   // App Store Connect provider ID (App Analytics > Campaigns). While empty,
   // App Store links are left alone.
-  var APP_STORE_PROVIDER = "";
+  var APP_STORE_PROVIDER = "1422283";
 
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
