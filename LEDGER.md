@@ -18,7 +18,7 @@ Status: **Done 2026-12-05**, except App Store URLs on live apps (see Follow-ups)
 | Dollar Words | `dollar-words` | 6462712171 | Live 1.3, **1.4 waiting for review** | dollar-words-website | none found |
 | On Pace For | `on-pace-for` | 6773984353 | Live 1.4 | on-pace-for-website | SettingsView.swift, PaywallView.swift |
 | Hour Line: Zone Compass | `hour-line` | 6838770437 | Live 1.0.1 | hour-line-website | tools/app_store_metadata.py, instagram_post.py |
-| No L: Unbeaten Tracker | `no-l` | 6842217269 | Not submitted | no-l-marketing | hoops/NoL SettingsView.swift |
+| No L: Unbeaten Tracker | `no-l` | 6842217269 | Live (2026-12-10) | no-l-marketing | hoops/NoL SettingsView.swift |
 | Triple Digits | `triple-digits` | 6842217909 | Not submitted | **none** (code points at a non-existent `triple-digits-marketing`) | hoops/Hundo SettingsView.swift |
 | Phog Formula | `phog-formula` | 6842223611 | Not submitted | **none** | none |
 | TransitMonitor | `transit-monitor` | 6788531065 | Not submitted | **none** | none |
@@ -96,3 +96,9 @@ None. All answered.
 - [x] Shared code in `app/hoops/` (hoops.js, hoops.css). Data straight from the S3 bucket (CORS allows busgood.com). No frameworks, no analytics.
 - [x] Share on every row, card and detail (Web Share, copy link fallback). Open Graph preview images made by `tools/make_og.swift` (not published).
 - [x] No L's public TestFlight link on its web version, the apps list and the support page. Triple Digits stays Coming soon. App Store buttons when live: hoops issue 24.
+
+## No L on the App Store (2026-12-10, [issue #22](https://github.com/timhibbard/timhibbard.github.io/issues/22))
+
+- [x] Apps list, web version and marketing page: App Store badge (https://apps.apple.com/us/app/no-l-unbeaten-tracker/id6842217269) instead of the public TestFlight link and Coming soon.
+- [x] Marketing page: Join the beta section becomes Get it; Smart App Banner added.
+- [x] Support page: TestFlight feedback sentence removed.
