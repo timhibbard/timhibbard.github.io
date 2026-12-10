@@ -102,3 +102,4 @@ None. All answered.
 - [x] Apps list, web version and marketing page: App Store badge (https://apps.apple.com/us/app/no-l-unbeaten-tracker/id6842217269) instead of the public TestFlight link and Coming soon.
 - [x] Marketing page: Join the beta section becomes Get it; Smart App Banner added.
 - [x] Support page: TestFlight feedback sentence removed.
+- [x] Apps list: No L moved to 2nd, under Cold or Allergy ([issue #24](https://github.com/timhibbard/timhibbard.github.io/issues/24)).
