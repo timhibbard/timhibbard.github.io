@@ -211,7 +211,7 @@
     if (a && !e.metaKey && !e.ctrlKey) { e.preventDefault(); go(a.dataset.game); }
   });
   addEventListener('popstate', () => { gameID = new URLSearchParams(location.search).get('game'); render(); });
-  H.wireShare('Triple Digits');
+  H.wireShare('Hang 100');
   H.smartBanner('6842217909');
   fetch('teams.json').then(r => r.json()).then(t => { teams = t; render(); }).catch(() => {});
   refresh();
