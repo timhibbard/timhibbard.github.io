@@ -66,6 +66,7 @@
       <p>Pressure alerts are sent by the developer's alert server, so they arrive even when you haven't opened the app for a while. While pressure alerts are on, the app sends the server:</p>
       <ul>
         <li>an Apple push notification token and a random ID the app makes up (neither identifies you),</li>
+        <li>if the Live Activity is on, Apple's Live Activity push tokens and the start time of the one showing, so the server can start, update and end it,</li>
         <li>your area, rounded to 0.1° of latitude and longitude (an area about 10 km across),</li>
         <li>your time zone and language, and your pressure alert settings and units.</li>
       </ul>
