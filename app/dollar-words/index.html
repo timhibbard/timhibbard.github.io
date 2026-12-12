@@ -2,12 +2,62 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Redirecting</title>
-<link rel="canonical" href="https://busgood.com/app/dollar-words/marketing/">
-<meta http-equiv="refresh" content="0; url=marketing/">
-<script>location.replace("marketing/" + location.hash);</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-659XSZEYFX"></script>
+<script defer src="/analytics.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dollar Words</title>
+<meta name="description" content="Find words whose letters add up to exactly $1.00. A is 1¢, B is 2¢, all the way to Z at 26¢.">
+<meta name="apple-itunes-app" content="app-id=6462712171">
+<link rel="canonical" href="https://busgood.com/app/dollar-words/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="busgood.com">
+<meta property="og:title" content="Dollar Words">
+<meta property="og:description" content="Can you find a word whose letters add up to exactly $1.00?">
+<meta property="og:url" content="https://busgood.com/app/dollar-words/">
+<meta property="og:image" content="https://busgood.com/app/dollar-words/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://busgood.com/app/dollar-words/og.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="../app.css">
+<link rel="stylesheet" href="dollar-words.css">
 </head>
-<body>
-<p><a href="marketing/">Continue</a></p>
+<body class="dw">
+<main>
+<nav><a href="../../">Apps</a><a href="./" aria-current="page">Dollar Words</a><a href="marketing/">Website</a><a href="../../about/">About me</a></nav>
+
+<div id="shared" hidden></div>
+
+<section class="try" aria-labelledby="try-title">
+  <h2 id="try-title">Find a dollar word</h2>
+  <p class="note">A is 1¢, B is 2¢, all the way to Z at 26¢. Type a word and see what it’s worth.</p>
+  <label class="field">
+    <span class="visually-hidden">A word</span>
+    <input id="try" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="Enter a word…">
+    <output id="total" for="try">$0.00</output>
+  </label>
+  <div class="bar" aria-hidden="true"><span id="fill"></span></div>
+  <p id="status" class="status" aria-live="polite"></p>
+  <div id="chips" class="chips" aria-hidden="true"></div>
+</section>
+
+<section class="cta">
+  <img class="icon" src="icon.png" alt="" width="64" height="64">
+  <div>
+    <h2>Get Dollar Words</h2>
+    <p>Hunt for words worth exactly $1.00. Every word you find is saved, and there’s a new hint every day.</p>
+    <div class="actions"><a class="badge" href="https://apps.apple.com/app/id6462712171"><img src="../app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a></div>
+  </div>
+</section>
+
+<footer>
+  <p>Words and player counts come from the words found by Dollar Words players.</p>
+  <p><a href="marketing/privacy.html">Privacy</a> · <a href="marketing/">About Dollar Words</a> · <a href="../../about/">About me</a></p>
+  <p>© 2026 Tim Hibbard · <a href="../../">busgood.com</a></p>
+</footer>
+</main>
+<script src="app.js"></script>
 </body>
 </html>

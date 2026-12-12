@@ -18,6 +18,15 @@
           { "/": "/app/triple-digits/", "comment": "The web version, and links to a game" },
           { "/": "/app/triple-digits/index.html" }
         ]
+      },
+      {
+        "appIDs": ["8YNZL8RZ5A.com.timhibbard.DollarWord"],
+        "components": [
+          { "/": "/app/dollar-words/marketing*", "exclude": true, "comment": "The marketing site stays in Safari" },
+          { "/": "/app/dollar-words", "?": { "w": "?*" }, "comment": "A shared word (the page itself, with no word, stays in Safari)" },
+          { "/": "/app/dollar-words/", "?": { "w": "?*" }, "comment": "A shared word" },
+          { "/": "/app/dollar-words/index.html", "?": { "w": "?*" } }
+        ]
       }
     ]
   }
