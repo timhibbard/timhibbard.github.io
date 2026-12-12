@@ -74,7 +74,8 @@
       return;
     }
     if (!record) {
-      show('<div class="card plain"><h1>Not a word we know</h1><p>That link’s word isn’t one Dollar Words players have found. Try one below.</p></div>');
+      // A word shared right after it was found can beat its save to CloudKit
+      show('<div class="card plain"><h1>Not a word we know yet</h1><p>That link’s word isn’t one Dollar Words players have found. If it was just found, reload in a minute. Or try one below.</p></div>');
       return;
     }
     const badges = [...new Set((q.get('b') || '').split(','))].filter(b => Object.prototype.hasOwnProperty.call(BADGES, b))
