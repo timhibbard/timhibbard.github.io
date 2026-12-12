@@ -7,7 +7,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dollar Words</title>
 <meta name="description" content="Find words whose letters add up to exactly $1.00. A is 1¢, B is 2¢, all the way to Z at 26¢.">
-<meta name="apple-itunes-app" content="app-id=6462712171">
+<script>
+  // The old marketing page lived here: send its #anchors on
+  if (location.hash && !new URLSearchParams(location.search).get('w')) location.replace('marketing/' + location.hash);
+  // Smart App Banner, written while the page is parsed so Safari sees the
+  // link it should hand the app. Commas separate the tag's fields, so encode them.
+  document.write('<meta name="apple-itunes-app" content="app-id=6462712171, app-argument='
+    + location.href.replace(/,/g, '%2C').replace(/"/g, '%22').replace(/</g, '%3C') + '">');
+</script>
 <link rel="canonical" href="https://busgood.com/app/dollar-words/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="busgood.com">
@@ -39,7 +46,8 @@
     <output id="total" for="try">$0.00</output>
   </label>
   <div class="bar" aria-hidden="true"><span id="fill"></span></div>
-  <p id="status" class="status" aria-live="polite"></p>
+  <p id="status" class="status"></p>
+  <p id="announce" class="visually-hidden" aria-live="polite"></p>
   <div id="chips" class="chips" aria-hidden="true"></div>
 </section>
 
