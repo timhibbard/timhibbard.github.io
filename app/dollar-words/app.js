@@ -69,6 +69,10 @@
       return;
     }
     // Only words players have found get shown: a made-up link can't put words on this page
+    if (total(word) !== 100) {
+      show('<div class="card plain"><h1>Not a dollar word</h1><p>That link’s word doesn’t add up to $1.00. Try one below.</p></div>');
+      return;
+    }
     if (!record) {
       show('<div class="card plain"><h1>Not a word we know</h1><p>That link’s word isn’t one Dollar Words players have found. Try one below.</p></div>');
       return;

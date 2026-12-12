@@ -3,7 +3,7 @@
 .dw nav { margin-bottom:24px; }
 .dw h2 { font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif; font-size:22px; margin:0 0 4px; }
 .dw .lede { font-size:17px; text-align:center; margin:14px 0 0; }
-.visually-hidden { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
 
 #shared { margin-bottom:32px; }
 .checking { text-align:center; }
