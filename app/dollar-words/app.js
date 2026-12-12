@@ -57,7 +57,8 @@
 
   async function showShared() {
     const q = new URLSearchParams(location.search);
-    const word = (q.get('w') || '').trim().toLowerCase().slice(0, 30);
+    // Cut by character, not UTF-16 unit; the app sends at most 30 letters
+    const word = [...(q.get('w') || '').trim()].slice(0, 30).join('').toLowerCase();
     if (!word) return;
     show('<p class="note checking">Checking this word…</p>');
     let record;
@@ -72,7 +73,7 @@
       show('<div class="card plain"><h1>Not a word we know</h1><p>That link’s word isn’t one Dollar Words players have found. Try one below.</p></div>');
       return;
     }
-    const badges = [...new Set((q.get('b') || '').split(','))].filter(b => Object.hasOwn(BADGES, b))
+    const badges = [...new Set((q.get('b') || '').split(','))].filter(b => Object.prototype.hasOwnProperty.call(BADGES, b))
       .map(b => `<span class="pill">${BADGES[b][0]} ${BADGES[b][1]}</span>`).join('');
     document.title = `${title(word)} is a dollar word | Dollar Words`;
     show(`<div class="card">
@@ -111,5 +112,6 @@
   }
   input.addEventListener('input', update);
   update();
-  showShared();
+  // Never leave the page on "Checking…"
+  showShared().catch(() => show('<p class="note">Couldn’t check this word right now. Try the box below.</p>'));
 })();

@@ -40,11 +40,10 @@
 <section class="try" aria-labelledby="try-title">
   <h2 id="try-title">Find a dollar word</h2>
   <p class="note">A is 1¢, B is 2¢, all the way to Z at 26¢. Type a word and see what it’s worth.</p>
-  <label class="field">
-    <span class="visually-hidden">A word</span>
-    <input id="try" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="Enter a word…">
-    <output id="total" for="try">$0.00</output>
-  </label>
+  <div class="field">
+    <input id="try" aria-label="A word" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="30" placeholder="Enter a word…">
+    <output id="total" for="try" aria-hidden="true">$0.00</output>
+  </div>
   <div class="bar" aria-hidden="true"><span id="fill"></span></div>
   <p id="status" class="status"></p>
   <p id="announce" class="visually-hidden" aria-live="polite"></p>
