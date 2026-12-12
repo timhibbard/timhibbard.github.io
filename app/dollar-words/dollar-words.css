@@ -1,0 +1,48 @@
+/* Dollar Words on the web. Builds on ../app.css. The card matches the app's share card. */
+.dw main { padding-top:24px; max-width:560px; }
+.dw nav { margin-bottom:24px; }
+.dw h2 { font-family:ui-rounded,"SF Pro Rounded",system-ui,sans-serif; font-size:22px; margin:0 0 4px; }
+.dw .lede { font-size:17px; text-align:center; margin:14px 0 0; }
+.visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0; border:0; overflow:hidden; clip:rect(0 0 0 0); clip-path:inset(50%); white-space:nowrap; }
+
+#shared { margin-bottom:32px; }
+.checking { text-align:center; }
+.card { text-align:center; color:#fff; border-radius:22px; padding:22px 18px 20px;
+        background:linear-gradient(135deg, rgb(20,82,199), rgb(8,97,148)); box-shadow:0 8px 24px rgba(8,60,140,.25); }
+.card h1 { color:#fff; font-size:clamp(40px,12vw,56px); margin:10px 0 14px; overflow-wrap:anywhere; }
+.card .brand { margin:0; font:800 13px ui-rounded,"SF Pro Rounded",system-ui,sans-serif; letter-spacing:2px; opacity:.9; }
+.card .chips { justify-content:center; }
+.card .chip { background:rgba(255,255,255,.12); color:#fff; }
+.card .sum { display:inline-block; margin:16px 0 0; padding:6px 20px; border-radius:999px; background:rgba(255,255,255,.22);
+             font:700 26px ui-rounded,"SF Pro Rounded",system-ui,sans-serif; }
+.card .pills { margin:12px 0 0; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+.card .pill { padding:4px 10px; border-radius:999px; background:rgba(255,255,255,.12); font:700 13px ui-rounded,"SF Pro Rounded",system-ui,sans-serif; }
+.card .found { margin:12px 0 0; font-size:15px; opacity:.95; min-height:1.4em; }
+.card.plain { color:var(--text); background:var(--card); border:1px solid var(--line); box-shadow:none; }
+.card.plain h1 { color:var(--text); font-size:26px; }
+.card.plain p { color:var(--muted); margin:0; }
+
+.try { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px; }
+.try .note { margin:0 0 14px; }
+.field { display:flex; align-items:center; gap:10px; background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:6px 6px 6px 14px; }
+.field:focus-within { border-color:var(--accent); }
+.field input { flex:1; min-width:0; border:0; background:none; color:var(--text); font:500 20px ui-rounded,"SF Pro Rounded",system-ui,sans-serif; padding:8px 0; outline:none; }
+.field output { font:700 20px ui-rounded,"SF Pro Rounded",system-ui,sans-serif; background:var(--line); border-radius:999px; padding:6px 14px; font-variant-numeric:tabular-nums; }
+.bar { height:8px; border-radius:4px; background:var(--line); margin:14px 0 6px; overflow:hidden; }
+.bar span { display:block; height:100%; width:0; border-radius:4px; background:linear-gradient(90deg, #2f7cf6, #5cc4fb); transition:width .15s; }
+.bar span.done { background:#22a559; }
+.bar span.over { background:#e0782f; }
+.status { min-height:1.5em; margin:0 0 8px; font-size:15px; color:var(--muted); }
+.status.win { color:#22a559; font-weight:600; }
+@media (prefers-color-scheme: dark) { .status.win { color:#4cd07d; } .bar span.done { background:#4cd07d; } }
+
+.chips { display:flex; flex-wrap:wrap; gap:6px; }
+.chip { display:flex; flex-direction:column; align-items:center; justify-content:center; width:38px; height:44px; border-radius:9px;
+        background:color-mix(in srgb, var(--accent) 14%, transparent); color:var(--text); }
+.chip b { font:700 17px ui-rounded,"SF Pro Rounded",system-ui,sans-serif; line-height:1.1; }
+.chip small { font:600 11px ui-rounded,"SF Pro Rounded",system-ui,sans-serif; opacity:.8; }
+
+.cta { display:flex; gap:16px; align-items:flex-start; margin-top:32px; }
+.cta .icon { width:64px; height:64px; border-radius:15px; }
+.cta p { margin:0; color:var(--muted); }
+.cta .actions { margin-top:12px; }
