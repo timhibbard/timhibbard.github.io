@@ -14,7 +14,7 @@ Status: **Done 2026-12-05**, except App Store URLs on live apps (see Follow-ups)
 |---|---|---|---|---|---|
 | What Dat Temp Dew | `what-dat-temp-dew` | 6838512363 | Live 1.1 | what-dat-temp-dew-marketing (has `/es/`) | SettingsView.swift, docs/listing.json |
 | Cold or Allergy | `cold-or-allergy` | 6838513617 | Live 1.0.1 | cold-or-allergy-website | AboutView.swift, AppStore/metadata.md |
-| Christian Radio Locator | `christian-radio-locator` | 545689326 | Live 2.1.1 | clrapp-website | none found |
+| Beacon (was Christian Radio Locator) | `beacon` (old path redirects) | 545689326 | Live 2.1.1 | clrapp-website | none found |
 | Dollar Words | `dollar-words` | 6462712171 | Live 1.3, **1.4 waiting for review** | dollar-words-website | none found |
 | On Pace For | `on-pace-for` | 6773984353 | Live 1.4 | on-pace-for-website | SettingsView.swift, PaywallView.swift |
 | Hour Line: Zone Compass | `hour-line` | 6838770437 | Live 1.0.1 | hour-line-website | tools/app_store_metadata.py, instagram_post.py |
@@ -80,7 +80,7 @@ None. All answered.
 - Set on No L, Triple Digits, Phog Formula, TransitMonitor (privacy, marketing, support).
 - **Refused by Apple (409) on all live apps**: privacy, marketing and support URLs can't be edited on a READY_FOR_SALE version. Old URLs redirect, so nothing is broken. Set these in each app's next version:
   - What Dat Temp Dew (en-US and es-MX), Cold or Allergy, On Pace For, Hour Line: all three URLs.
-  - Christian Radio Locator: marketing and support.
+  - Beacon (was Christian Radio Locator): marketing and support.
   - Dollar Words: all three, after 1.4 clears review.
 
 ## Follow-ups (not in scope)
