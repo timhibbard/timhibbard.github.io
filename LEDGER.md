@@ -18,8 +18,8 @@ Status: **Done 2026-12-05**, except App Store URLs on live apps (see Follow-ups)
 | Dollar Words | `dollar-words` | 6462712171 | Live 1.5.2, **1.6 waiting for review** (2026-12-17) | dollar-words-website | none found |
 | On Pace For | `on-pace-for` | 6773984353 | Live 1.4 | on-pace-for-website | SettingsView.swift, PaywallView.swift |
 | Hour Line: Zone Compass | `hour-line` | 6838770437 | Live 1.0.1 | hour-line-website | tools/app_store_metadata.py, instagram_post.py |
-| No L: Unbeaten Tracker | `no-l` | 6842217269 | Live (2026-12-10) | no-l-marketing | hoops/NoL SettingsView.swift |
-| Triple Digits | `triple-digits` | 6842217909 | Not submitted | **none** (code points at a non-existent `triple-digits-marketing`) | hoops/Hundo SettingsView.swift |
+| No L: Unbeaten Tracker | `no-l` | 6842217269 | Live (2026-12-10), 1.1 waiting for review (2026-12-17) | no-l-marketing | hoops/NoL SettingsView.swift |
+| Hang 100 (was Triple Digits) | `triple-digits` | 6842217909 | Live (2026-12-11), 1.2 waiting for review (2026-12-17) | none: the site is `/app/triple-digits/marketing/` | hoops/Hundo SettingsView.swift |
 | Phog Formula | `phog-formula` | 6842223611 | Not submitted | **none** | none |
 | TransitMonitor | `transit-monitor` | 6788531065 | Not submitted | **none** | none |
 | Splitssss (web) | `splitssss` | n/a | Live at busgood.com/splitssss/ | n/a | n/a |
@@ -96,6 +96,12 @@ None. All answered.
 - [x] Shared code in `app/hoops/` (hoops.js, hoops.css). Data straight from the S3 bucket (CORS allows busgood.com). No frameworks, no analytics.
 - [x] Share on every row, card and detail (Web Share, copy link fallback). Open Graph preview images made by `tools/make_og.swift` (not published).
 - [x] No L's public TestFlight link on its web version, the apps list and the support page. Triple Digits stays Coming soon. App Store buttons when live: hoops issue 24.
+
+## Smart App Banner opens the shared game or team (2026-12-19, [hoops#24](https://github.com/timhibbard/hoops/issues/24))
+
+- [x] App Store badges on both web versions, the apps list and the marketing pages (No L Dec 10, Hang 100 Dec 11). No Coming soon or TestFlight wording left for either.
+- [x] `app-argument` set in the page head, before Safari reads the banner, on `/app/no-l/` and `/app/triple-digits/`, so Open goes to the shared team or game. `app.js` keeps it current as the page changes (`Hoops.smartBanner`). Both apps take the link through `onOpenURL`.
+- [ ] [T] On an iPhone with the app installed, open a shared game link in Safari, tap the banner's Open, and check the game opens.
 
 ## No L on the App Store (2026-12-10, [issue #22](https://github.com/timhibbard/timhibbard.github.io/issues/22))
 
