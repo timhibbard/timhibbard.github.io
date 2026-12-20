@@ -37,17 +37,53 @@
   const onPace = f => f.live.flatMap(rows).filter(r => r.t.onPace && !r.t.hit100).sort((a, b) => outlook(b) - outlook(a));
   const espnFor = (id, g) => (g && g.espnURL && H.espnLink(g.espnURL)) || `https://www.espn.com/mens-college-basketball/game/_/gameId/${encodeURIComponent(id)}`;
 
-  // MARK: Share text
-  function liveShare(h) {
-    const all = rows(h);
-    const hit = all.find(r => r.t.hit100), pace = all.filter(r => r.t.onPace && !r.t.hit100).sort((a, b) => outlook(b) - outlook(a))[0];
-    if (hit) return `${hit.side.team.name} has ${hit.t.points} against ${hit.opp.team.name}.`;
-    if (pace) return `${pace.side.team.name} is on pace for ${Math.round(pace.t.projected)} against ${pace.opp.team.name}.`;
-    return `${h.game.away.team.name} ${h.game.away.score ?? 0}, ${h.game.home.team.name} ${h.game.home.score ?? 0}, ${status(h.game)}.`;
+  // MARK: Share text (mirrors Hundo/Hundo/Main/HundoShare.swift)
+  // The game clock in words: "with 8:12 left in the 2nd", "at the half", "with 2:10 left in OT".
+  function clock(g) {
+    if (g.state !== 'live' || !(g.period > 0)) return null;
+    const p = g.period, name = p === 1 ? 'the 1st' : p === 2 ? 'the 2nd' : p === 3 ? 'OT' : `${p - 2}OT`;
+    const secs = Math.floor(g.clock || 0);
+    if ((g.status || '').toLowerCase() === 'halftime') return 'at the half';
+    if (secs <= 0) return p === 1 ? 'at the half' : p === 2 ? 'at the end of regulation' : `at the end of ${name}`;
+    return `with ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')} left in ${name}`;
   }
-  const hitShare = x => { const o = H.other(x.game, x.team.id); return `${x.team.name} ${x.game.state === 'final' ? 'scored' : 'has'} ${x.points} against ${o ? o.team.name : 'their opponent'}.`; };
+  const overtime = g => /OT/.test(g.status || '') || (g.period || 0) > 2;
+  function liveShare(h) {
+    const all = rows(h), g = h.game, when = clock(g);
+    const hit = all.filter(r => (r.side.score ?? 0) >= 100).sort((a, b) => b.side.score - a.side.score)[0];
+    if (hit) return `${H.ranked(hit.side)} hit 100 against ${H.ranked(hit.opp)}. ${hit.side.score}${hit.opp.score != null ? `-${hit.opp.score}` : ''}${when ? ` ${when}` : ' and counting'}.`;
+    const pace = all.filter(r => r.t.onPace).sort((a, b) => (b.t.projected ?? 0) - (a.t.projected ?? 0))[0];
+    if (pace && pace.t.projected != null) {
+      const onPace = `on pace for ${Math.round(pace.t.projected)}`, mine = pace.side.score, theirs = pace.opp.score;
+      if (mine == null || theirs == null) return `${H.ranked(pace.side)} is ${onPace} against ${H.ranked(pace.opp)}.`;
+      const lead = mine > theirs ? `leads ${H.ranked(pace.opp)} ${mine}-${theirs}`
+        : mine < theirs ? `trails ${H.ranked(pace.opp)} ${mine}-${theirs}` : `is tied with ${H.ranked(pace.opp)} at ${mine}`;
+      return `${H.ranked(pace.side)} ${lead}${when ? ` ${when}` : ''}, ${onPace}.`;
+    }
+    if (g.away.score != null && g.home.score != null) {
+      // The leader first; the away side when it's tied.
+      const [a, b] = g.home.score > g.away.score ? [g.home, g.away] : [g.away, g.home];
+      return `${H.ranked(a)} ${a.score}, ${H.ranked(b)} ${b.score}${when ? ` ${when}` : ''}. Nobody's on pace for 100 yet.`;
+    }
+    return `${matchup(g)} is live. Nobody's on pace for 100 yet.`;
+  }
+  // A final: the 100 team's full score, or both scores.
+  function finalShare(g) {
+    const ot = overtime(g) ? ' (OT)' : '';
+    const top = [g.away, g.home].filter(s => (s.score ?? 0) >= 100).sort((a, b) => b.score - a.score)[0];
+    if (top) {
+      const o = top === g.home ? g.away : g.home;
+      return `${H.ranked(top)} scored ${top.score} against ${H.ranked(o)}${o.score != null ? `, ${top.score}-${o.score}${ot}` : ''}.`;
+    }
+    return `Final${ot}: ${H.ranked(g.away)} ${g.away.score}, ${H.ranked(g.home)} ${g.home.score}.`;
+  }
+  function hitShare(x) {
+    const h = file?.live.find(h => h.game.id === x.game.id);
+    if (x.game.state === 'live' && h) return liveShare(h);
+    return finalShare(x.game);
+  }
   const upcomingShare = g => `${matchup(g)} tips at ${tip(g)}. Will anybody hit 100?`;
-  const seasonShare = h => `${team(h.teamId).name} scored ${h.points} against ${team(h.opponentId).name}.`;
+  const seasonShare = h => `${team(h.teamId).name} scored ${h.points} against ${team(h.opponentId).name}, ${h.points}-${h.opponentPoints}${h.overtime ? ' (OT)' : ''}, on ${hDay(h)}.`;
 
   // MARK: Rows
   const shareCell = (text, id, label) => H.shareButton(text, link(id), label);
@@ -108,10 +144,7 @@
     if (f && f.homeId && f.awayId) {
       const g = { id, start: f.start, state: 'final', status: f.overtime ? 'Final (OT)' : 'Final', neutralSite: !!f.neutralSite,
         home: { team: team(f.homeId), score: f.home }, away: { team: team(f.awayId), score: f.away } };
-      const top = f.home >= f.away ? g.home : g.away, other = top === g.home ? g.away : g.home;
-      const share = top.score >= 100 ? `${top.team.name} scored ${top.score} against ${other.team.name}.`
-        : `Final: ${g.away.team.name} ${f.away}, ${g.home.team.name} ${f.home}.`;
-      return { id, game: g, share };
+      return { id, game: g, share: finalShare(g) };
     }
     if (f) return { id, finalOnly: f, share: `Final: ${Math.max(f.home, f.away)}-${Math.min(f.home, f.away)}${f.overtime ? ' (OT)' : ''}.` };
     return null;
@@ -129,7 +162,7 @@
     const score = d.game.state === 'scheduled' ? null : side.score;
     const hot = pace?.onPace || (score ?? 0) >= 100;
     return `<div class="pline big-side">${H.logo(side.team, showLogos)}
-      <span class="txt"><span class="name" style="font-size:19px">${side.rank ? `<span class="rank">${side.rank}</span>` : ''}${esc(side.team.name)}</span>
+      <span class="txt"><span class="name" style="font-size:19px">${side.rank ? `<span class="rank">${side.rank}</span>` : ''}${esc(side.team.name)}${side.record ? ` <span class="rank" title="Record">${esc(H.record(side.record))}</span>` : ''}</span>
       ${line ? `<div class="line2 ${hot ? 'hot' : ''}">${esc(line)}</div>` : ''}</span>
       ${pace?.onPace && !pace.hit100 ? '<span class="hot">🔥</span>' : ''}
       ${score != null ? `<span class="end score ${(score ?? 0) >= 100 ? 'hot' : ''}" style="font-size:32px">${score}</span>` : ''}</div>`;
