@@ -97,6 +97,11 @@ None. All answered.
 - [x] Share on every row, card and detail (Web Share, copy link fallback). Open Graph preview images made by `tools/make_og.swift` (not published).
 - [x] No L's public TestFlight link on its web version, the apps list and the support page. Triple Digits stays Coming soon. App Store buttons when live: hoops issue 24.
 
+## Hang 100 1.4: Up Next on several lines (2026-12-21, [hoops#167](https://github.com/timhibbard/hoops/issues/167))
+
+- [x] Web version: Up Next rows like the app's 1.4 rows (each team's logo, rank, name and record, "@" or "vs", then "📺 TV · 2:00 PM"), wrapped rather than cut off; the header shows the count ("Up Next · 46")
+- [x] Marketing page: an Up Next line in What it does
+
 ## Smart App Banner opens the shared game or team (2026-12-19, [hoops#24](https://github.com/timhibbard/hoops/issues/24))
 
 - [x] App Store badges on both web versions, the apps list and the marketing pages (No L Dec 10, Hang 100 Dec 11). No Coming soon or TestFlight wording left for either.

@@ -109,11 +109,17 @@
       <span class="txt"><span class="name">${esc(x.team.name)}</span><div class="line2">${esc(sub)}</div></span>
       <span class="end score hot">${x.points}</span></a>${shareCell(hitShare(x), x.game.id, `Share ${x.team.name}`)}</li>`;
   }
-  function upcomingRow(g) {
+  // A game still to tip, like the app's 1.4 rows: each team on its own line ("20 BYU (4-2) @"),
+  // then where to watch and the tip time. Nothing cut off.
+  function upcomingLine(side, showLogos, joiner) {
+    return `<div class="pline">${H.logo(side.team, showLogos, 'logo')}
+      <span class="txt" style="white-space:normal"><span class="name">${side.rank ? `<span class="rank">${side.rank}</span>` : ''}${esc(side.team.name)}</span>${side.record ? ` <span class="muted">(${esc(H.record(side.record))})</span>` : ''}${joiner ? ` <span class="muted">${joiner}</span>` : ''}</span></div>`;
+  }
+  function upcomingRow(g, showLogos) {
     const tv = H.tvLine(g);
-    return `<li><a class="row" href="${esc(link(g.id))}" data-game="${esc(g.id)}">
-      <span class="txt"><div>${esc(matchup(g))}</div>${tv ? `<div class="tv">${esc(tv)}</div>` : ''}</span>
-      <span class="end muted" style="font-weight:400">${esc(tip(g))}</span></a>${shareCell(upcomingShare(g), g.id, 'Share this game')}</li>`;
+    return `<li><a class="row" style="display:block" href="${esc(link(g.id))}" data-game="${esc(g.id)}">
+      ${upcomingLine(g.away, showLogos, g.neutralSite ? 'vs' : '@')}${upcomingLine(g.home, showLogos)}
+      <div class="line2" style="margin-top:4px;white-space:normal">${tv ? `<span class="tv" style="white-space:normal">${esc(tv)}</span> · ` : ''}<strong style="color:var(--text)">${esc(tip(g))}</strong></div></a>${shareCell(upcomingShare(g), g.id, 'Share this game')}</li>`;
   }
   function seasonRow(h, showLogos) {
     const t = team(h.teamId);
@@ -221,7 +227,7 @@
     }
     html += group('Live', file.live.map(h => liveCard(h, file.showLogos)));
     html += group('Hit 100 Tonight', file.hitToday.map(x => hitRow(x, file.showLogos)));
-    html += group('Up Next', file.upcoming.map(upcomingRow));
+    html += group(`Up Next · ${file.upcoming.length}`, file.upcoming.map(g => upcomingRow(g, file.showLogos)));
     if (season?.hundreds.length) {
       const all = season.hundreds, shown = seeAll ? all : all.slice(0, SEASON_SHOWN);
       const more = !seeAll && all.length > SEASON_SHOWN ? `<button class="pill" type="button" data-see-all>See all ${all.length}</button>` : '';
