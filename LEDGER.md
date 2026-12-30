@@ -97,6 +97,17 @@ None. All answered.
 - [x] Share on every row, card and detail (Web Share, copy link fallback). Open Graph preview images made by `tools/make_og.swift` (not published).
 - [x] No L's public TestFlight link on its web version, the apps list and the support page. Triple Digits stays Coming soon. App Store buttons when live: hoops issue 24.
 
+## Please Snow marketing site (2026-12-30, [please-snow#13](https://github.com/timhibbard/please-snow/issues/13))
+
+- [x] `/app/please-snow/marketing/`: home, privacy and support pages in the app's Frosty Window look (navy night, lamp glow, CSS snowfall that stops for Reduce Motion, wavy frost along the bottom, rounded type). English only.
+- [x] Home: the hook, the four statuses, optimism levels, widgets, alerts, places, postcards and scrapbook, hidden fun. "Coming soon to the App Store" where the badge will go.
+- [x] Privacy (effective December 30, 2026): WeatherKit, location on the phone, the alert server's ~25 km grid square + push token + time zone + quiet hours, photos stay on the phone, no ads in 1.0.
+- [x] Support: statuses, the long shot, optimism levels, alerts, no "snowing nearby", adding widgets.
+- [x] `/app/please-snow/` redirect, icon, and a Coming soon card on the apps list.
+- [x] No separate `please-snow-marketing` repo: GitHub can't serve another repo at a nested path (section 2), so this repo is the source, like Phog Formula and TransitMonitor.
+- [ ] When 1.0 is live: App Store badge and Smart App Banner on the marketing page and apps list, plus screenshots.
+- [ ] 1.1: privacy page for ads + tip jar.
+
 ## Phog Formula on the App Store (2026-12-23, [issue #53](https://github.com/timhibbard/timhibbard.github.io/issues/53))
 
 - [x] Apps list: App Store badge (https://apps.apple.com/us/app/phog-formula/id6842223611) instead of Coming soon.
