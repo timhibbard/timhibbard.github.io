@@ -105,6 +105,7 @@ None. All answered.
 - [x] Support: statuses, the long shot, optimism levels, alerts, no "snowing nearby", adding widgets.
 - [x] `/app/please-snow/` redirect, icon, and a Coming soon card on the apps list.
 - [x] No separate `please-snow-marketing` repo: GitHub can't serve another repo at a nested path (section 2), so this repo is the source, like Phog Formula and TransitMonitor.
+- [x] Matched to the app's 1.0 copy (2027-01-01, from `milestone/1.0`): four hope levels with Don't Break My Heart first, scrapbook and postcards, "a few degrees" for If things change. Privacy (effective January 1, 2027): the install id and the Don't Break My Heart flag, when the server forgets a device (right away, or ~60 days after pushes stop), scrapbook copies without location or camera details and in the phone's backup, Save Image. Support: hope levels, the 5-area limit, scrapbook, postcards, hidden fun.
 - [ ] When 1.0 is live: App Store badge and Smart App Banner on the marketing page and apps list, plus screenshots.
 - [ ] 1.1: privacy page for ads + tip jar.
 
