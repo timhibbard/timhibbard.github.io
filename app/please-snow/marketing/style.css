@@ -1,0 +1,116 @@
+:root {
+  --night: #1d2b4f; --deep: #0b1222;
+  --lamp: #ffc56b; --sill: #f6d8a8; --frost: #e6efff;
+  --ice: #7fd8ff; --rose: #ff9db5; --slate: #aab8da;
+  --text: #e6efff; --muted: #b3c0dc; --card: rgba(230, 239, 255, .07); --line: rgba(230, 239, 255, .14);
+  --round: ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { background: var(--deep); }
+body {
+  margin: 0; min-height: 100vh; position: relative; overflow-x: hidden;
+  font-family: var(--round); color: var(--text); line-height: 1.6;
+  background:
+    radial-gradient(ellipse 60% 40% at 85% 0%, rgba(255, 197, 107, .18), transparent 70%),
+    linear-gradient(180deg, var(--night) 0%, #16213f 45%, var(--deep) 100%);
+  padding-bottom: 72px;
+}
+
+/* Gentle snowfall: three layers of dots drifting down at different speeds. */
+body::before, body::after, .snow {
+  content: ""; position: fixed; inset: -200px 0 0 0; pointer-events: none; z-index: 0;
+  background-repeat: repeat;
+}
+body::before {
+  background-image:
+    radial-gradient(2px 2px at 20px 30px, rgba(230,239,255,.9), transparent 60%),
+    radial-gradient(2px 2px at 140px 90px, rgba(230,239,255,.8), transparent 60%),
+    radial-gradient(1.5px 1.5px at 90px 160px, rgba(230,239,255,.7), transparent 60%);
+  background-size: 200px 200px;
+  animation: fall 18s linear infinite;
+}
+body::after {
+  background-image:
+    radial-gradient(3px 3px at 60px 50px, rgba(230,239,255,.75), transparent 60%),
+    radial-gradient(2.5px 2.5px at 230px 210px, rgba(230,239,255,.6), transparent 60%);
+  background-size: 300px 300px;
+  animation: fall-far 26s linear infinite;
+}
+.snow {
+  background-image:
+    radial-gradient(4px 4px at 100px 120px, rgba(230,239,255,.55), transparent 60%),
+    radial-gradient(3.5px 3.5px at 320px 340px, rgba(230,239,255,.45), transparent 60%);
+  background-size: 420px 420px;
+  animation: fall-near 34s linear infinite;
+}
+@keyframes fall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(20px, 200px, 0); } }
+@keyframes fall-far { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-30px, 300px, 0); } }
+@keyframes fall-near { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(40px, 420px, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  body::before, body::after, .snow { animation: none; }
+}
+
+/* Wavy frost edge along the bottom of the page. */
+.frost-edge {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 72px; z-index: 0; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 72' preserveAspectRatio='none'%3E%3Cpath d='M0 34 q20 -18 40 -4 t40 -2 t40 4 t40 -6 t40 2 t40 6 V72 H0z' fill='%23e6efff' opacity='.22'/%3E%3Cpath d='M0 48 q15 -14 30 -2 t30 0 t30 -4 t30 4 t30 -2 t30 2 t30 -4 t30 6 V72 H0z' fill='%23e6efff' opacity='.9'/%3E%3C/svg%3E") repeat-x bottom / 480px 72px;
+}
+
+.busgood-home { position: relative; z-index: 1; }
+main { position: relative; z-index: 1; max-width: 720px; margin: 0 auto; padding: 40px 24px 48px; }
+nav { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-bottom: 40px; font-size: 15px; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a[aria-current] { color: var(--frost); }
+
+h1, h2, h3 { font-family: var(--round); }
+h1 { font-size: 44px; line-height: 1.1; margin: 0 0 12px; text-wrap: balance; }
+h2 { margin: 48px 0 12px; font-size: 24px; color: var(--sill); }
+h3 { margin: 0 0 4px; font-size: 19px; }
+.lede { font-size: 20px; color: var(--muted); margin: 0 0 28px; }
+.lede strong { color: var(--frost); }
+a { color: var(--ice); }
+
+.brand { margin-bottom: 12px; }
+.brand img { width: 88px; height: 88px; border-radius: 20px; box-shadow: 0 0 0 1px var(--line), 0 6px 28px rgba(255, 197, 107, .25); }
+.tagline { color: var(--lamp); font-weight: 700; margin: 0 0 6px; }
+
+.soon { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 18px; border-radius: 12px; font-weight: 700;
+  background: rgba(230, 239, 255, .1); border: 1.5px dashed rgba(230, 239, 255, .45); color: var(--frost); }
+.soon small { font-weight: 500; color: var(--muted); }
+
+/* The four statuses, like the widget headlines. */
+.statuses { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; margin: 28px 0; }
+.status { border-radius: 20px; padding: 18px 20px; background: var(--card); border: 1px solid var(--line); }
+.status strong { display: block; font-size: 20px; line-height: 1.2; margin-bottom: 4px; }
+.status span { color: var(--muted); font-size: 15px; }
+.s-snowing { background: linear-gradient(150deg, rgba(127,216,255,.28), rgba(255,157,181,.18)); border-color: rgba(127,216,255,.5); }
+.s-snowing strong { color: #fff; }
+.s-coming strong { color: var(--lamp); }
+.s-change strong { color: var(--rose); }
+.s-notyet strong { color: var(--slate); }
+
+.near-miss { margin: 28px 0; padding: 20px 22px; border-radius: 20px; background: rgba(255, 197, 107, .1); border: 1px solid rgba(255, 197, 107, .35); }
+.near-miss p { margin: 0; font-size: 18px; }
+.near-miss .q { font-size: 22px; font-weight: 800; color: var(--sill); margin-bottom: 6px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 18px 20px; }
+.card p { margin: 0; color: var(--muted); }
+.card h2 { margin-top: 0; }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr)); gap: 12px; margin: 16px 0; }
+.levels .card strong { display: block; color: var(--rose); font-size: 18px; }
+.levels .card em { font-style: normal; font-size: 13px; color: var(--muted); }
+
+ul.plain { padding-left: 20px; }
+ul.plain li { margin: 4px 0; }
+.card ul { margin: 8px 0 0; padding-left: 20px; color: var(--muted); }
+
+footer { margin-top: 56px; font-size: 14px; color: var(--muted); }
+footer a { color: var(--frost); }
+
+@media (max-width: 520px) {
+  h1 { font-size: 34px; }
+  .lede { font-size: 18px; }
+  .statuses, .cards, .levels { grid-template-columns: 1fr; }
+}
